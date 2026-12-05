@@ -1,193 +1,645 @@
+
 <!doctype html>
 <html lang="si">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#064b5b">
-<meta name="description" content="SAVI Creation Education - Sinhala, English, Tamil and Singlish translator">
-<title>SAVI CREATION EDUCATION | Language Keyboard</title>
+<title>SAVI CREATION EDUCATION</title>
+
 <style>
-:root{--navy:#064b5b;--navy2:#083b49;--pink:#e91e63;--gold:#f4c400;--bg:#f3f6f8;--card:#fff;--ink:#17252d;--muted:#687780;--line:#dce5e9}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-.wrap{max-width:1050px;margin:26px auto;padding:0 16px}.app{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 14px 40px #092f3b12}
-header{display:flex;align-items:center;gap:18px;padding:20px 26px;background:linear-gradient(120deg,var(--navy2),var(--navy));color:#fff}
-.logo{width:100px;height:100px;object-fit:contain;background:#fff;border-radius:50%;padding:3px;flex:none}
-h1{font-size:clamp(21px,4vw,31px);line-height:1.15;margin:0;font-weight:850;letter-spacing:.2px}.brand-sub{margin:7px 0 0;color:#e5f4f6;font-size:14px}
-main{padding:24px 26px 28px}.mode-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:20px}
-.mode{border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 8px;font-weight:750;color:var(--navy);cursor:pointer}
-.mode.active{background:#e9f4f6;border:2px solid var(--navy);padding:11px 7px}
-.mode small{display:block;color:var(--muted);font-size:11px;font-weight:500;margin-top:3px}
-.panel{border:1px solid var(--line);border-radius:17px;padding:19px;background:#fff}
-.panel-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-h2{font-size:19px;margin:0;color:var(--navy)}
-select{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink);font:inherit;max-width:100%}
-.langs{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:16px 0 10px}
-.langs select{flex:1;min-width:130px}.swap{border:1px solid var(--line);border-radius:50%;width:39px;height:39px;background:#f5f8f9;cursor:pointer;font-size:19px}
-label{display:block;font-weight:700;margin:13px 0 7px}
-textarea{width:100%;min-height:145px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:14px;font:18px/1.7 system-ui,sans-serif;color:var(--ink);outline:none}
-textarea:focus{border-color:var(--navy);box-shadow:0 0 0 3px #064b5b18}
-.output{min-height:145px;background:#f8fbfc;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:20px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
-button{font:inherit}.btn{border:1px solid var(--line);border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;background:#fff;color:var(--ink)}
-.primary{background:var(--navy);color:white;border-color:var(--navy)}.pink{background:var(--pink);color:#fff;border-color:var(--pink)}
-.btn:disabled{opacity:.55;cursor:wait}
-.hint,.status{font-size:13px;color:var(--muted);margin:9px 0 0}.status{min-height:21px}.status.error{color:#b42318}
-.keypad{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:13px}
-.keypad button{padding:9px 2px;border:1px solid var(--line);border-radius:8px;background:#fbfdfe;cursor:pointer;font-size:18px}
-footer{padding:15px 26px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.hidden{display:none!important}
-@media(max-width:700px){.mode-grid{grid-template-columns:repeat(2,1fr)}header{padding:17px;gap:13px}.logo{width:76px;height:76px}main{padding:17px}.panel{padding:14px}.keypad{grid-template-columns:repeat(5,1fr)}.wrap{margin:10px auto}.app{border-radius:16px}}
+:root {
+ --navy:#064b5b;
+ --pink:#e91e63;
+ --bg:#f3f6f8;
+ --line:#dce5e9;
+}
+* {box-sizing:border-box}
+body {
+ margin:0;
+ background:var(--bg);
+ color:#17252d;
+ font:16px/1.55 system-ui,sans-serif;
+}
+.wrap {
+ max-width:1050px;
+ margin:26px auto;
+ padding:0 16px;
+}
+.app {
+ background:white;
+ border:1px solid var(--line);
+ border-radius:22px;
+ overflow:hidden;
+ box-shadow:0 14px 40px #092f3b12;
+}
+header {
+ display:flex;
+ align-items:center;
+ gap:18px;
+ padding:20px 26px;
+ background:linear-gradient(120deg,#083b49,#064b5b);
+ color:white;
+}
+.logo {
+ width:100px;
+ height:100px;
+ object-fit:contain;
+ background:white;
+ border-radius:50%;
+ padding:3px;
+}
+h1 {font-size:27px;margin:0}
+.brand-sub {color:#e5f4f6}
+main {padding:24px 26px}
+.mode-grid {
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:9px;
+ margin-bottom:20px;
+}
+button {
+ font:inherit;
+ cursor:pointer;
+}
+.mode {
+ border:1px solid var(--line);
+ background:white;
+ border-radius:12px;
+ padding:12px 8px;
+ font-weight:750;
+ color:var(--navy);
+}
+.mode.active {
+ background:#e9f4f6;
+ border:2px solid var(--navy);
+}
+.mode small {
+ display:block;
+ font-size:11px;
+}
+.panel {
+ border:1px solid var(--line);
+ border-radius:17px;
+ padding:19px;
+ background:white;
+}
+h2 {color:var(--navy)}
+.langs {
+ display:flex;
+ align-items:center;
+ gap:9px;
+ margin:16px 0;
+}
+select {
+ flex:1;
+ min-width:100px;
+ padding:10px;
+ border:1px solid var(--line);
+ border-radius:10px;
+}
+.swap {
+ width:40px;
+ height:40px;
+ border-radius:50%;
+ border:1px solid var(--line);
+}
+textarea {
+ width:100%;
+ min-height:145px;
+ resize:vertical;
+ border:1px solid var(--line);
+ border-radius:12px;
+ padding:14px;
+ font:18px/1.7 system-ui;
+}
+.output {
+ min-height:145px;
+ background:#f8fbfc;
+ border:1px solid var(--line);
+ border-radius:12px;
+ padding:14px;
+ font-size:20px;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+.actions {
+ display:flex;
+ gap:9px;
+ flex-wrap:wrap;
+ margin-top:13px;
+}
+.btn {
+ border:1px solid var(--line);
+ border-radius:10px;
+ padding:10px 16px;
+ font-weight:700;
+}
+.primary {
+ background:var(--navy);
+ color:white;
+}
+.pink {
+ background:var(--pink);
+ color:white;
+}
+.hint,.status {
+ font-size:13px;
+ color:#687780;
+}
+.status.error {color:#b42318}
+.keypad {
+ display:grid;
+ grid-template-columns:repeat(10,1fr);
+ gap:6px;
+ margin-top:13px;
+}
+.keypad button {
+ padding:9px 2px;
+ border:1px solid var(--line);
+ border-radius:8px;
+ background:#fbfdfe;
+ font-size:18px;
+}
+footer {
+ padding:15px 26px;
+ border-top:1px solid var(--line);
+ color:#687780;
+ font-size:12px;
+}
+.hidden {display:none!important}
+@media(max-width:700px) {
+ .mode-grid {grid-template-columns:repeat(2,1fr)}
+ header {padding:17px}
+ .logo {width:76px;height:76px}
+ main {padding:17px}
+ .panel {padding:14px}
+ .keypad {grid-template-columns:repeat(5,1fr)}
+ .langs {flex-wrap:wrap}
+}
 </style>
 </head>
+
 <body>
-<div class="wrap"><div class="app">
+<div class="wrap">
+<div class="app">
+
 <header>
-<img class="logo" src="assets/savi-logo.jpg" alt="SAVI Creation Education logo">
-<div><h1>SAVI CREATION EDUCATION</h1><p class="brand-sub">සිංහල · English · தமிழ் · Singlish Language Keyboard</p></div>
+<img class="logo" src="assets/savi-logo.jpg"
+alt="SAVI Creation Education Logo">
+<div>
+<h1>SAVI CREATION EDUCATION</h1>
+<p class="brand-sub">
+සිංහල · English · தமிழ் · Singlish Language Keyboard
+</p>
+</div>
 </header>
+
 <main>
-<div class="mode-grid" role="tablist" aria-label="Translation modes">
-<button class="mode active" data-mode="si-en">සිංහල ↔ English<small>Language translation</small></button>
-<button class="mode" data-mode="singlish">Singlish → සිංහල<small>Phonetic typing</small></button>
-<button class="mode" data-mode="si-ta">සිංහල ↔ தமிழ்<small>Language translation</small></button>
-<button class="mode" data-mode="en-ta">English ↔ தமிழ்<small>Language translation</small></button>
+
+<div class="mode-grid">
+<button class="mode active" data-mode="si-en">
+සිංහල ↔ English
+<small>Language translation</small>
+</button>
+
+<button class="mode" data-mode="singlish">
+Singlish → සිංහල
+<small>Phonetic typing</small>
+</button>
+
+<button class="mode" data-mode="si-ta">
+සිංහල ↔ தமிழ்
+<small>Language translation</small>
+</button>
+
+<button class="mode" data-mode="en-ta">
+English ↔ தமிழ்
+<small>Language translation</small>
+</button>
 </div>
 
 <section class="panel">
-<div class="panel-top"><h2 id="modeTitle">සිංහල ↔ English පරිවර්තකය</h2><span class="hint">SAVI Language Tools</span></div>
+
+<h2 id="modeTitle">සිංහල ↔ English පරිවර්තකය</h2>
+
 <div id="translationArea">
+
 <div class="langs">
-<select id="fromLang" aria-label="Source language"></select>
-<button class="swap" id="swapBtn" title="Swap languages" aria-label="Swap languages">⇄</button>
-<select id="toLang" aria-label="Target language"></select>
+<select id="fromLang"></select>
+<button class="swap" id="swapBtn">⇄</button>
+<select id="toLang"></select>
 </div>
-<label for="inputText">පරිවර්තනය කිරීමට අවශ්‍ය වාක්‍යය හෝ වචන ඇතුළත් කරන්න</label>
-<textarea id="inputText" placeholder="මෙතැන ටයිප් කරන්න..."></textarea>
+
+<label>පරිවර්තනය කිරීමට වචන ඇතුළත් කරන්න</label>
+
+<textarea id="inputText"
+placeholder="මෙතැන ටයිප් කරන්න..."></textarea>
+
 <div class="actions">
-<button class="btn primary" id="translateBtn">පරිවර්තනය කරන්න</button>
+<button class="btn primary" id="translateBtn">
+පරිවර්තනය කරන්න
+</button>
+
 <button class="btn" id="clearBtn">Clear</button>
 </div>
-<label for="outputText">පරිවර්තන ප්‍රතිඵලය</label>
-<div class="output" id="outputText" aria-live="polite"></div>
-<div class="actions"><button class="btn pink" id="copyBtn">ප්‍රතිඵලය Copy කරන්න</button></div>
-<p class="status" id="status" role="status"></p>
+
+<label>පරිවර්තන ප්‍රතිඵලය</label>
+
+<div class="output" id="outputText"></div>
+
+<div class="actions">
+<button class="btn pink" id="copyBtn">
+ප්‍රතිඵලය Copy කරන්න
+</button>
+</div>
+
+<p class="status" id="status"></p>
+
 </div>
 
 <div id="singlishArea" class="hidden">
-<label for="singlishInput">Singlish මෙතැන ටයිප් කරන්න</label>
-<textarea id="singlishInput" placeholder="උදාහරණය: mama oyata adarei"></textarea>
-<p class="hint">ටයිප් කරන විටම සිංහල අකුරු බවට හැරවේ. නිවැරදි ප්‍රතිඵලය සඳහා වචන අතර Space භාවිතා කරන්න.</p>
-<label>සිංහල ප්‍රතිඵලය</label><div class="output" id="singlishOutput" aria-live="polite"></div>
-<div class="actions"><button class="btn pink" id="copySinglish">සිංහල Copy කරන්න</button><button class="btn" id="clearSinglish">Clear</button></div>
-<div class="keypad" id="keypad" aria-label="Sinhala character keyboard"></div>
+
+<label>Singlish මෙතැන ටයිප් කරන්න</label>
+
+<textarea id="singlishInput"
+placeholder="mama oyata adarei"></textarea>
+
+<p class="hint">
+ඔබ type කරන Singlish වචන සිංහලට හැරවේ.
+</p>
+
+<label>සිංහල ප්‍රතිඵලය</label>
+
+<div class="output" id="singlishOutput"></div>
+
+<div class="actions">
+<button class="btn pink" id="copySinglish">
+සිංහල Copy කරන්න
+</button>
+
+<button class="btn" id="clearSinglish">Clear</button>
+</div>
+
+<div class="keypad" id="keypad"></div>
+
 </div>
 </section>
 </main>
-<footer><span>© SAVI CREATION EDUCATION</span><span>Online translation requires an internet connection.</span></footer>
-</div></div>
+
+<footer>
+© SAVI CREATION EDUCATION
+<br>
+Online translation requires Internet.
+</footer>
+
+</div>
+</div>
+
 <script>
-const $=id=>document.getElementById(id);
-const languageNames={si:"සිංහල",en:"English",ta:"தமிழ்"};
-const modes={
- "si-en":{title:"සිංහල ↔ English පරිවර්තකය",from:"si",to:"en"},
- "si-ta":{title:"සිංහල ↔ தமிழ் පරිවර්තකය",from:"si",to:"ta"},
- "en-ta":{title:"English ↔ தமிழ் පරිවර්තකය",from:"en",to:"ta"}
+const $ = id => document.getElementById(id);
+
+const languageNames = {
+ si:"සිංහල",
+ en:"English",
+ ta:"தமிழ்"
 };
-let currentMode="si-en";
-function fillLanguages(){
- const m=modes[currentMode],from=$("fromLang"),to=$("toLang");
- from.innerHTML="";to.innerHTML="";
+
+const modes = {
+ "si-en": {
+  title:"සිංහල ↔ English පරිවර්තකය",
+  from:"si",to:"en"
+ },
+ "si-ta": {
+  title:"සිංහල ↔ தமிழ் පරිවර්තකය",
+  from:"si",to:"ta"
+ },
+ "en-ta": {
+  title:"English ↔ தமிழ் පරිවර්තකය",
+  from:"en",to:"ta"
+ }
+};
+
+let currentMode = "si-en";
+
+function fillLanguages() {
+ const m=modes[currentMode];
+ const from=$("fromLang");
+ const to=$("toLang");
+
+ from.innerHTML="";
+ to.innerHTML="";
+
  [m.from,m.to].forEach((code,i)=>{
-  const s=i===0?from:to;
+  const select=i===0?from:to;
+
   Object.entries(languageNames).forEach(([value,label])=>{
-   const o=document.createElement("option");o.value=value;o.textContent=label;s.appendChild(o);
+   const option=document.createElement("option");
+   option.value=value;
+   option.textContent=label;
+   select.appendChild(option);
   });
-  s.value=code;
+
+  select.value=code;
  });
 }
-document.querySelectorAll(".mode").forEach(btn=>btn.addEventListener("click",()=>{
- currentMode=btn.dataset.mode;
- document.querySelectorAll(".mode").forEach(b=>b.classList.toggle("active",b===btn));
- const isSinglish=currentMode==="singlish";
- $("translationArea").classList.toggle("hidden",isSinglish);
- $("singlishArea").classList.toggle("hidden",!isSinglish);
- if(!isSinglish){$("modeTitle").textContent=modes[currentMode].title;fillLanguages();}
-}));
-$("swapBtn").addEventListener("click",()=>{
- const a=$("fromLang").value;$("fromLang").value=$("toLang").value;$("toLang").value=a;
-});
-async function translate(){
- const text=$("inputText").value.trim(),from=$("fromLang").value,to=$("toLang").value;
- if(!text){$("status").textContent="කරුණාකර පරිවර්තනය කිරීමට වචන ඇතුළත් කරන්න.";return;}
- if(from===to){$("status").textContent="භාෂා දෙක වෙනස් ලෙස තෝරන්න.";return;}
- const btn=$("translateBtn");btn.disabled=true;btn.textContent="පරිවර්තනය වෙමින්...";
- $("status").className="status";$("status").textContent="Online translation සේවාවට සම්බන්ධ වෙමින්...";
- $("outputText").textContent="";
- try{
-  // MyMemory public translation endpoint. It requires internet and may apply daily usage limits.
-  const url="https://api.mymemory.translated.net/get?q="+encodeURIComponent(text)+"&langpair="+encodeURIComponent(from+"|"+to);
-  const response=await fetch(url);
-  if(!response.ok)throw new Error("Translation service unavailable ("+response.status+").");
-  const data=await response.json();
-  const translated=data?.responseData?.translatedText;
-  if(!translated)throw new Error(data?.responseDetails||"පරිවර්තනය ලබාගත නොහැක.");
-  $("outputText").textContent=translated;
-  $("status").textContent="පරිවර්තනය සම්පූර්ණයි. ස්වයංක්‍රීය පරිවර්තනවල සුළු දෝෂ තිබිය හැක.";
- }catch(err){
-  $("status").className="status error";
-  $("status").textContent="පරිවර්තනය අසාර්ථකයි: "+err.message+" Internet සම්බන්ධතාවය පරීක්ෂා කර නැවත උත්සාහ කරන්න.";
- }finally{btn.disabled=false;btn.textContent="පරිවර්තනය කරන්න";}
-}
-$("translateBtn").addEventListener("click",translate);
-$("inputText").addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="Enter")translate();});
-$("clearBtn").addEventListener("click",()=>{$("inputText").value="";$("outputText").textContent="";$("status").textContent="";$("inputText").focus();});
-async function copyText(value){
- if(!value){alert("Copy කිරීමට පෙළක් නැහැ.");return;}
- try{await navigator.clipboard.writeText(value);alert("Copied!");}
- catch(e){alert("Copy කිරීමට නොහැකි වුණා. පෙළ select කර copy කරන්න.");}
-}
-$("copyBtn").addEventListener("click",()=>copyText($("outputText").textContent));
 
-/* Singlish phonetic helper + common-word dictionary. This is not a complete Sinhala dictionary. */
-const dictionary={
- mama:"මම",oya:"ඔයා",oyata:"ඔයාට",oyage:"ඔයාගේ",api:"අපි",ape:"අපේ",oba:"ඔබ",mage:"මගේ",mata:"මට",man:"මං",
- adarei:"ආදරෙයි",adarai:"ආදරෙයි",kemathi:"කැමති",hari:"හරි",hariyata:"හරියට",kohomada:"කොහොමද",mokakda:"මොකක්ද",
- gedara:"ගෙදර",yanawa:"යනවා",enawa:"එනවා",innawa:"ඉන්නවා",karanawa:"කරනවා",karanna:"කරන්න",kiyanna:"කියන්න",
- puluwan:"පුළුවන්",ba:"බෑ",ne:"නේ",nae:"නෑ",ow:"ඔව්",na:"නෑ",ehema:"එහෙම",me:"මේ",eka:"එක",
- sinhala:"සිංහල",english:"ඉංග්‍රීසි",suba:"සුබ",udasanak:"උදෑසනක්",ayubowan:"ආයුබෝවන්",istuthi:"ස්තුතියි",
- amma:"අම්මා",thaththa:"තාත්තා",yaluwa:"යාලුවා",lassanai:"ලස්සනයි",kohenda:"කොහෙන්ද",mokada:"මොකද",
- dan:"දැන්",heta:"හෙට",ada:"අද",podi:"පොඩි",loku:"ලොකු",one:"ඕනේ",epa:"එපා",nam:"නම්",
- thiyenawa:"තියෙනවා",thiyenne:"තියෙන්නේ",balanna:"බලන්න",weda:"වැඩ",karapu:"කරපු",magee:"මගේ",
- bohoma:"බොහොම",pin:"පින්",suba_dawasak:"සුබ දවසක්",gedara:"ගෙදර",lamaya:"ළමයා",pasala:"පාසල",
- potha:"පොත",akuru:"අකුරු",wachana:"වචන",bhashawa:"භාෂාව",igena:"ඉගෙන",gannawa:"ගන්නවා"
+document.querySelectorAll(".mode").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  currentMode=btn.dataset.mode;
+
+  document.querySelectorAll(".mode").forEach(b=>{
+   b.classList.toggle("active",b===btn);
+  });
+
+  const isSinglish=currentMode==="singlish";
+
+  $("translationArea").classList.toggle("hidden",isSinglish);
+  $("singlishArea").classList.toggle("hidden",!isSinglish);
+
+  if(!isSinglish) {
+   $("modeTitle").textContent=modes[currentMode].title;
+   fillLanguages();
+  }
+ });
+});
+
+$("swapBtn").onclick=()=>{
+ const a=$("fromLang").value;
+ $("fromLang").value=$("toLang").value;
+ $("toLang").value=a;
 };
-const rules=[
- ["nng","ඟ"],["ng","ං"],["sh","ශ"],["ch","ච"],["th","ත"],["dh","ද"],["ph","ඵ"],["bh","භ"],["kh","ඛ"],["gh","ඝ"],
- ["aa","ා"],["ae","ැ"],["aee","ෑ"],["ii","ී"],["uu","ූ"],["ee","ේ"],["oo","ෝ"],["ai","ෛ"],["au","ෞ"],
- ["ka","ක"],["ga","ග"],["ja","ජ"],["ta","ට"],["da","ඩ"],["na","න"],["pa","ප"],["ba","බ"],["ma","ම"],["ya","ය"],["ra","ර"],["la","ල"],["va","ව"],["wa","ව"],["sa","ස"],["ha","හ"],["fa","ෆ"],
- ["k","ක්"],["g","ග්"],["c","ච්"],["j","ජ්"],["t","ට්"],["d","ඩ්"],["n","න්"],["p","ප්"],["b","බ්"],["m","ම්"],["y","ය්"],["r","ර්"],["l","ල්"],["v","ව්"],["w","ව්"],["s","ස්"],["h","හ්"],["f","ෆ්"],
- ["i","ඉ"],["u","උ"],["e","එ"],["o","ඔ"],["a","අ"]
+
+async function translate() {
+ const text=$("inputText").value.trim();
+ const from=$("fromLang").value;
+ const to=$("toLang").value;
+
+ if(!text) {
+  $("status").textContent="වචන ඇතුළත් කරන්න.";
+  return;
+ }
+
+ const btn=$("translateBtn");
+ btn.disabled=true;
+ btn.textContent="පරිවර්තනය වෙමින්...";
+
+ $("status").textContent="Connecting...";
+ $("outputText").textContent="";
+
+ try {
+  const url=
+   "https://api.mymemory.translated.net/get?q="
+   +encodeURIComponent(text)
+   +"&langpair="
+   +encodeURIComponent(from+"|"+to);
+
+  const response=await fetch(url);
+
+  if(!response.ok) {
+   throw new Error("Translation service unavailable");
+  }
+
+  const data=await response.json();
+
+  const result=data?.responseData?.translatedText;
+
+  if(!result) {
+   throw new Error("Translation unavailable");
+  }
+
+  $("outputText").textContent=result;
+  $("status").textContent="පරිවර්තනය සම්පූර්ණයි.";
+
+ } catch(error) {
+  $("status").className="status error";
+  $("status").textContent=
+   "පරිවර්තනය අසාර්ථකයි. Internet පරීක්ෂා කරන්න.";
+
+ } finally {
+  btn.disabled=false;
+  btn.textContent="පරිවර්තනය කරන්න";
+ }
+}
+
+$("translateBtn").onclick=translate;
+
+$("inputText").addEventListener("keydown",e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key==="Enter") translate();
+});
+
+$("clearBtn").onclick=()=>{
+ $("inputText").value="";
+ $("outputText").textContent="";
+ $("status").textContent="";
+};
+
+async function copyText(text) {
+ if(!text) {
+  alert("Copy කිරීමට පෙළක් නැහැ.");
+  return;
+ }
+
+ try {
+  await navigator.clipboard.writeText(text);
+  alert("Copied!");
+ } catch(e) {
+  alert("Copy කිරීමට නොහැකි වුණා.");
+ }
+}
+
+$("copyBtn").onclick=()=>{
+ copyText($("outputText").textContent);
+};
+
+/* Singlish dictionary */
+
+const dictionary = {
+ mama:"මම",
+ oya:"ඔයා",
+ oyata:"ඔයාට",
+ oyage:"ඔයාගේ",
+ api:"අපි",
+ ape:"අපේ",
+ oba:"ඔබ",
+ mage:"මගේ",
+ mata:"මට",
+ man:"මං",
+ adarei:"ආදරෙයි",
+ adarai:"ආදරෙයි",
+ kemathi:"කැමති",
+ hari:"හරි",
+ hariyata:"හරියට",
+ kohomada:"කොහොමද",
+ mokakda:"මොකක්ද",
+ gedara:"ගෙදර",
+ yanawa:"යනවා",
+ enawa:"එනවා",
+ innawa:"ඉන්නවා",
+ karanawa:"කරනවා",
+ karanna:"කරන්න",
+ kiyanna:"කියන්න",
+ puluwan:"පුළුවන්",
+ ba:"බෑ",
+ ne:"නේ",
+ nae:"නෑ",
+ ow:"ඔව්",
+ na:"නෑ",
+ ehe ma:"එහෙම",
+ ehema:"එහෙම",
+ me:"මේ",
+ eka:"එක",
+ sinhala:"සිංහල",
+ english:"ඉංග්‍රීසි",
+ suba:"සුබ",
+ ayubowan:"ආයුබෝවන්",
+ istuthi:"ස්තුතියි",
+ amma:"අම්මා",
+ thaththa:"තාත්තා",
+ yaluwa:"යාලුවා",
+ lassanai:"ලස්සනයි",
+ dan:"දැන්",
+ heta:"හෙට",
+ ada:"අද",
+ podi:"පොඩි",
+ loku:"ලොකු",
+ one:"ඕනේ",
+ epa:"එපා",
+ nam:"නම්",
+ thiyenawa:"තියෙනවා",
+ balanna:"බලන්න",
+ weda:"වැඩ",
+ lamaya:"ළමයා",
+ pasala:"පාසල",
+ potha:"පොත",
+ akuru:"අකුරු",
+ wachana:"වචන"
+};
+
+const rules = [
+ ["nng","ඟ"],["ng","ං"],
+ ["sh","ශ"],["ch","ච"],
+ ["th","ත"],["dh","ද"],
+ ["ph","ඵ"],["bh","භ"],
+ ["kh","ඛ"],["gh","ඝ"],
+ ["aa","ා"],["ae","ැ"],
+ ["aee","ෑ"],["ii","ී"],
+ ["uu","ූ"],["ee","ේ"],
+ ["oo","ෝ"],["ai","ෛ"],
+ ["au","ෞ"],
+ ["ka","ක"],["ga","ග"],
+ ["ja","ජ"],["ta","ට"],
+ ["da","ඩ"],["na","න"],
+ ["pa","ප"],["ba","බ"],
+ ["ma","ම"],["ya","ය"],
+ ["ra","ර"],["la","ල"],
+ ["va","ව"],["wa","ව"],
+ ["sa","ස"],["ha","හ"],
+ ["fa","ෆ"],
+ ["k","ක්"],["g","ග්"],
+ ["c","ච්"],["j","ජ්"],
+ ["t","ට්"],["d","ඩ්"],
+ ["n","න්"],["p","ප්"],
+ ["b","බ්"],["m","ම්"],
+ ["y","ය්"],["r","ර්"],
+ ["l","ල්"],["v","ව්"],
+ ["w","ව්"],["s","ස්"],
+ ["h","හ්"],["f","ෆ්"],
+ ["i","ඉ"],["u","උ"],
+ ["e","එ"],["o","ඔ"],
+ ["a","අ"]
 ].sort((a,b)=>b[0].length-a[0].length);
-function transliterateWord(word){
- const low=word.toLowerCase();if(dictionary[low])return dictionary[low];
- let out="",i=0;
- while(i<low.length){let found=false;for(const [latin,sin] of rules){if(low.startsWith(latin,i)){out+=sin;i+=latin.length;found=true;break;}}
- if(!found){out+=word[i];i++;}}
+
+function transliterateWord(word) {
+ const low=word.toLowerCase();
+
+ if(dictionary[low]) return dictionary[low];
+
+ let out="";
+ let i=0;
+
+ while(i<low.length) {
+  let found=false;
+
+  for(const [latin,sin] of rules) {
+   if(low.startsWith(latin,i)) {
+    out+=sin;
+    i+=latin.length;
+    found=true;
+    break;
+   }
+  }
+
+  if(!found) {
+   out+=word[i];
+   i++;
+  }
+ }
+
  return out;
 }
-function convertSinglish(text){
- return text.split(/(\s+)/).map(part=>part.trim()?part.replace(/[A-Za-z_]+/g,w=>transliterateWord(w)):part).join("");
+
+function convertSinglish(text) {
+ return text.split(/(\s+)/).map(part=>{
+  if(!part.trim()) return part;
+
+  return part.replace(/[A-Za-z]+/g,w=>{
+   return transliterateWord(w);
+  });
+ }).join("");
 }
-$("singlishInput").addEventListener("input",()=>{$("singlishOutput").textContent=convertSinglish($("singlishInput").value);});
-$("copySinglish").addEventListener("click",()=>copyText($("singlishOutput").textContent));
-$("clearSinglish").addEventListener("click",()=>{$("singlishInput").value="";$("singlishOutput").textContent="";$("singlishInput").focus();});
-const chars=["අ","ආ","ඇ","ඈ","ඉ","ඊ","උ","ඌ","එ","ඒ","ඔ","ඕ","ක","ග","ච","ජ","ට","ඩ","ත","ද","න","ප","බ","ම","ය","ර","ල","ව","ස","හ","ළ","ෆ","්","ා","ැ","ෑ","ි","ී","ු","ූ","ෙ","ේ","ො","ෝ","ං","ඃ"," ","⌫"];
-chars.forEach(ch=>{const b=document.createElement("button");b.type="button";b.textContent=ch===" "?"Space":ch==="⌫"?"⌫":ch;b.addEventListener("click",()=>{
- const el=$("singlishInput"),start=el.selectionStart,end=el.selectionEnd;
- if(ch==="⌫"){if(start===end&&start>0){el.setRangeText("",start-1,start,"end");}else el.setRangeText("",start,end,"end");}
- else el.setRangeText(ch,start,end,"end");
- el.dispatchEvent(new Event("input"));
- });$("keypad").appendChild(b);});
+
+$("singlishInput").addEventListener("input",()=>{
+ $("singlishOutput").textContent=
+  convertSinglish($("singlishInput").value);
+});
+
+$("copySinglish").onclick=()=>{
+ copyText($("singlishOutput").textContent);
+};
+
+$("clearSinglish").onclick=()=>{
+ $("singlishInput").value="";
+ $("singlishOutput").textContent="";
+};
+
+const chars=[
+ "අ","ආ","ඇ","ඈ","ඉ","ඊ","උ","ඌ",
+ "එ","ඒ","ඔ","ඕ","ක","ග","ච","ජ",
+ "ට","ඩ","ත","ද","න","ප","බ","ම",
+ "ය","ර","ල","ව","ස","හ","ළ","ෆ",
+ "්","ා","ැ","ෑ","ි","ී","ු","ූ",
+ "ෙ","ේ","ො","ෝ","ං","ඃ"," ","⌫"
+];
+
+chars.forEach(ch=>{
+ const b=document.createElement("button");
+ b.type="button";
+ b.textContent=ch===" "?"Space":ch;
+
+ b.onclick=()=>{
+  const el=$("singlishInput");
+  const start=el.selectionStart;
+  const end=el.selectionEnd;
+
+  if(ch==="⌫") {
+   if(start===end&&start>0) {
+    el.setRangeText("",start-1,start,"end");
+   } else {
+    el.setRangeText("",start,end,"end");
+   }
+  } else {
+   el.setRangeText(ch,start,end,"end");
+  }
+
+  el.dispatchEvent(new Event("input"));
+ };
+
+ $("keypad").appendChild(b);
+});
+
 fillLanguages();
 </script>
-</body></html>
+</body>
+</html>
+
